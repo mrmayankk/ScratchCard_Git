@@ -1,0 +1,64 @@
+package com.example.scratchcard
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun TermsDialog(onClose: () -> Unit) {
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.6f)),
+        contentAlignment = Alignment.Center
+    ) {
+
+        Card(
+            shape = RoundedCornerShape(20.dp),
+            modifier = Modifier
+                .fillMaxWidth(0.9f)
+                .height(500.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = null,
+                        modifier = Modifier.clickable { onClose() }
+                    )
+                }
+
+                Text("Eligibility", fontWeight = FontWeight.Bold)
+                Text("Only eligible users can participate.\n")
+
+                Text("Non-Transferable & One-Time Use", fontWeight = FontWeight.Bold)
+                Text("Reward is non-transferable and valid once.\n")
+
+                Text("Fraud Prevention", fontWeight = FontWeight.Bold)
+                Text("Any misuse may result in disqualification.\n")
+
+                Text("Validity & Expiry", fontWeight = FontWeight.Bold)
+                Text("Rewards must be redeemed within validity period.")
+            }
+        }
+    }
+}
